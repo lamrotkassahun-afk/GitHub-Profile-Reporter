@@ -71,16 +71,15 @@ class GitHubReporter {
 
     const totalStars = repositories.reduce((sum, repo) => sum + repo.stars, 0);
 
-    let mostStarredRepo = "None";
-    if (repositories.length > 0) {
-      let topRepo = repositories[0];
-      for (let i = 1; i < repositories.length; i++) {
-        if (repositories[i].stars > topRepo.stars) {
-          topRepo = repositories[i];
-        }
-      }
-      mostStarredRepo = topRepo.name;
-    }
+    const topRepo =
+      repositories.length > 0
+        ? repositories.reduce(
+            (best, current) => (current.stars > best.stars ? current : best),
+            repositories[0]
+          )
+        : null;
+
+    const mostStarredRepo = topRepo ? topRepo.name : "None";
 
     return {
       username: profileData.login || this.username,
@@ -161,5 +160,5 @@ async function runReports(usernames) {
   }
 }
 
-const usernamesToCheck = ["octocat", "torvalds"];
+const usernamesToCheck = ["lamrotkassahun-afk", "octocat"];
 runReports(usernamesToCheck);
